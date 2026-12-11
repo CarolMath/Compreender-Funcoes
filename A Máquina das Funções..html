@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Máquina das Funções</title>
+<meta name="claude:search" content="Aplicação de Matemática para alunos do 7.º e 8.º ano aprenderem e treinarem o conceito de função. Inclui uma máquina de funções com tabela e gráfico, diagramas sagitais e exercícios sobre objetos, imagens, domínio e gráficos. Visual de caderno quadriculado.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f9fe;--grid:#dbe6f6;--card:#fff;--ink:#1b2a4a;--line:#9fb4d6;--x:#ffcf33;--y:#5b3fd6;--yt:#fff;--ok:#0f7a4f;--no:#c0334d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101a30;--grid:#1d2a47;--card:#18243f;--ink:#e8eefc;--line:#4d6390;--y:#a996ff;--yt:#14102e;--ok:#55d69c;--no:#ff8298}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101a30;--grid:#1d2a47;--card:#18243f;--ink:#e8eefc;--line:#4d6390;--y:#a996ff;--yt:#14102e;--ok:#55d69c;--no:#ff8298}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 Lexend,system-ui,sans-serif;color:var(--ink);background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)}
+main{max-width:760px;margin:auto;padding:20px 14px 40px}
+h1{font:700 clamp(2rem,8vw,3.2rem)/1.05 "Bricolage Grotesque",sans-serif;margin:8px 0}
+h2{font:700 1.4rem "Bricolage Grotesque",sans-serif;margin:0 0 8px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+button,input,select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:8px 14px}
+button{cursor:pointer;font-weight:600}
+button[aria-pressed=true],.main{background:var(--y);border-color:var(--y);color:var(--yt)}
+:focus-visible{outline:3px solid var(--x);outline-offset:2px}
+section{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:18px;margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+input[type=text]{width:100px}
+.step{display:flex;gap:14px;align-items:center;margin:8px 0}
+.ball{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:1.25rem;background:var(--x);color:#1b2a4a}
+.ball.out{background:var(--y);color:var(--yt)}
+.box{flex-direction:column;gap:0;border:4px solid var(--ink);border-radius:18px;padding:12px}
+.calc{font:700 1.6rem "Bricolage Grotesque",sans-serif;text-align:center}
+summary{cursor:pointer;font-weight:600;margin-top:12px}
+.pop{animation:pop .5s}@keyframes pop{from{transform:scale(.2)}70%{transform:scale(1.2)}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+.two{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+table{border-collapse:collapse;text-align:center}td,th{border:1px solid var(--line);padding:4px 16px}
+svg{display:block;max-width:100%;height:auto;font:13px Lexend,sans-serif;fill:var(--ink)}
+.fb{font-weight:600;min-height:1.6em}.ok{color:var(--ok)}.no{color:var(--no)}
+</style>
+</head>
+<body>
+<main>
+<h1>A Máquina das Funções</h1>
+<p>Entra um número, sai outro. Descobre as regras do jogo. Matemática, 7.º e 8.º ano.</p>
+<nav id="nav"></nav>
+
+<div id="t0">
+<section><h2>O que é uma função?</h2>
+<p>Uma <b>função</b> é uma correspondência entre dois conjuntos em que <b>a cada elemento do primeiro corresponde um e um só elemento do segundo</b>.</p>
+<p>Exemplo: cada gelado custa 2 €. Ao número de gelados (<i>x</i>) corresponde um único preço (<i>y</i>): <b>f(x) = 2x</b>.</p></section>
+<section><h2>As palavras que precisas de saber</h2>
+<p><b>Objeto</b>: o número que entra (<i>x</i>, variável independente).<br>
+<b>Imagem</b>: o número que sai (<i>y</i> ou f(x), variável dependente).<br>
+<b>Domínio</b>: o conjunto de todos os objetos.<br>
+<b>Contradomínio</b>: o conjunto de todas as imagens.<br>
+<b>Conjunto de chegada</b>: o conjunto onde estão as imagens (pode ter elementos a mais).</p>
+<p>Em f(3) = 6, o 3 é o objeto e o 6 é a imagem.</p>
+<p>Atenção: dois objetos <b>podem</b> ter a mesma imagem. Um objeto <b>não pode</b> ter duas imagens.</p></section>
+</div>
+
+<div id="t1" hidden>
+<section><h2>1. Escolhe a regra da máquina</h2><div class="row" id="rules"></div>
+<h2>2. Carrega num número para entrar</h2><div class="row" id="nums"></div></section>
+<section aria-live="polite">
+<div class="step"><div class="ball" id="in">?</div><div><b>Entra</b> o objeto <i>x</i></div></div>
+<div class="step box"><div>A máquina faz</div><div class="calc" id="calc"></div></div>
+<div class="step"><div class="ball out" id="out">?</div><div><b>Sai</b> a imagem f(x)</div></div>
+<p class="fb" id="mfb"></p></section>
+<section><h2>Números que já experimentaste</h2><table id="tab"></table>
+<details open><summary>Gráfico</summary><div id="graf"></div></details></section>
+</div>
+
+<div id="t2" hidden><section><h2>É função ou não?</h2>
+<p>Observa as setas que saem de cada elemento do conjunto A.</p>
+<div id="sag"></div>
+<div class="row"><button id="sim">É função</button><button id="nao">Não é função</button><button class="main" id="nx2">Próximo diagrama</button></div>
+<p class="fb" id="fb2" aria-live="polite"></p><p id="s2"></p></section></div>
+
+<div id="t3" hidden><section><h2>Treinar</h2>
+<p id="q"></p><div id="qg"></div>
+<div class="row"><label for="ans">Resposta</label><input type="text" id="ans"><button class="main" id="chk">Verificar</button><button id="nx3">Próxima pergunta</button></div>
+<p class="fb" id="fb3" aria-live="polite"></p><p id="s3"></p></section></div>
+</main>
+<script>
+const $=id=>document.getElementById(id), rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[rnd(0,a.length-1)];
+const n=v=>String(v).replace('-','−');
+const num=s=>{s=s.trim().replace('−','-').replace(',','.');return s===''?NaN:Number(s)};
+const expr=(a,b)=>(a===1?'':a===-1?'−':n(a))+'x'+(b>0?' + '+b:b<0?' − '+-b:'');
+
+const names=['Aprender','Máquina','É função?','Treinar'];
+names.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>show(i);$('nav').append(b)});
+function show(i){names.forEach((_,j)=>{$('t'+j).hidden=i!==j;$('nav').children[j].setAttribute('aria-pressed',i===j)})}
+
+function plane(pts,line,X=8,Y=8,g=1){
+ const px=v=>180+v*160/X,py=v=>180-v*160/Y;let s='<svg viewBox="0 0 360 360" width="460" role="img" aria-label="Referencial cartesiano">';
+ for(let i=-X;i<=X;i++){s+=`<path d="M${px(i)} 20V340" stroke="var(--grid)"/>`;if(i&&i%2==0)s+=`<text x="${px(i)}" y="194" text-anchor="middle">${n(i)}</text>`}
+ for(let v=-Math.floor(Y/g)*g;v<=Y;v+=g){s+=`<path d="M20 ${py(v)}H340" stroke="var(--grid)"/>`;if(v&&v%(2*g)==0)s+=`<text x="175" y="${py(v)+4}" text-anchor="end">${n(v)}</text>`}
+ s+='<path d="M14 180H346M180 14V346" stroke="var(--ink)" stroke-width="2"/><text x="346" y="173">x</text><text x="186" y="14">y</text>';
+ if(line){const [a,b]=line;s+=`<clipPath id="c"><rect x="20" y="20" width="320" height="320"/></clipPath><path clip-path="url(#c)" d="M${px(-X)} ${py(-X*a+b)}L${px(X)} ${py(X*a+b)}" stroke="var(--y)" stroke-width="3"/>`}
+ pts.forEach(([x,y])=>{s+=`<circle cx="${px(x)}" cy="${py(y)}" r="4.5" fill="var(--y)"><title>(${n(x)}; ${n(y)})</title></circle>`});
+ return s+'</svg>';
+}
+
+const par=x=>x<0?'('+n(x)+')':x;
+const rules=[['x + 3',x=>x+3,x=>par(x)+' + 3'],['2x',x=>2*x,x=>'2 × '+par(x)],['3x − 1',x=>3*x-1,x=>'3 × '+par(x)+' − 1'],['x²',x=>x*x,x=>par(x)+' × '+par(x)]];
+let cur=0,done={};
+function draw(){
+ const pts=Object.entries(done).map(([x,y])=>[+x,y]).sort((a,b)=>a[0]-b[0]);
+ $('tab').innerHTML='<tr><th>x</th><th>f(x)</th></tr>'+pts.map(([x,y])=>`<tr><td>${n(x)}</td><td>${n(y)}</td></tr>`).join('');
+ $('graf').innerHTML=plane(pts,null,10,...[[14,1],[20,2],[32,2],[100,5]][cur]);
+}
+function reset(i){
+ cur=i;done={};[...$('rules').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ $('in').textContent=$('out').textContent='?';$('calc').textContent='f(x) = '+rules[i][0];$('mfb').textContent='';draw();
+}
+rules.forEach((r,i)=>{const b=document.createElement('button');b.textContent='f(x) = '+r[0];b.onclick=()=>reset(i);$('rules').append(b)});
+Array.from({length:21},(_,i)=>i-10).forEach(x=>{const b=document.createElement('button');b.textContent=n(x);b.onclick=()=>{
+ const y=rules[cur][1](x);done[x]=y;
+ [['in',x],['out',y]].forEach(([id,v])=>{const e=$(id);e.textContent=n(v);e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')});
+ $('calc').textContent=rules[cur][2](x)+' = '+n(y);
+ $('mfb').textContent=`f(${n(x)}) = ${n(y)}, ou seja, a imagem de ${n(x)} é ${n(y)}.`;
+ draw();
+};$('nums').append(b)});
+
+let isF,why,answered,s2=[0,0];
+function sag(){
+ const A=[1,2,3],B=[4,5,6,7];let ar=A.map(a=>[a,pick(B)]);isF=Math.random()<.5;
+ why='Cada elemento de A tem exatamente uma seta, ou seja, uma só imagem.';
+ if(!isF){const k=rnd(0,2),a=A[k];
+  if(Math.random()<.5){ar.splice(k,1);why=`O ${a} não tem nenhuma imagem.`}
+  else{ar.push([a,pick(B.filter(b=>b!==ar[k][1]))]);why=`O ${a} tem duas imagens.`}}
+ let s='<svg viewBox="0 0 300 210" width="360" role="img" aria-label="Diagrama sagital: '+ar.map(p=>p[0]+' para '+p[1]).join(', ')+'"><ellipse cx="60" cy="110" rx="40" ry="90" fill="none" stroke="var(--ink)"/><ellipse cx="240" cy="110" rx="40" ry="98" fill="none" stroke="var(--ink)"/><text x="55" y="12">A</text><text x="235" y="10">B</text><defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--y)"/></marker></defs>';
+ ar.forEach(([a,b])=>s+=`<path d="M75 ${a*50+10}L222 ${(b-4)*42+45}" stroke="var(--y)" stroke-width="2.5" marker-end="url(#h)"/>`);
+ A.forEach(a=>s+=`<text x="55" y="${a*50+15}">${a}</text>`);B.forEach(b=>s+=`<text x="237" y="${(b-4)*42+50}">${b}</text>`);
+ $('sag').innerHTML=s+'</svg>';$('fb2').textContent='';answered=false;
+}
+function resp(v){if(answered)return;answered=true;const ok=v===isF;s2[0]+=ok;s2[1]++;$('fb2').className='fb '+(ok?'ok':'no');$('fb2').textContent=(ok?'Certo! ':'Não é bem assim. ')+why;$('s2').textContent=`Acertaste ${s2[0]} de ${s2[1]}.`}
+$('sim').onclick=()=>resp(true);$('nao').onclick=()=>resp(false);$('nx2').onclick=sag;
+
+let sol,exp,solved,s3=[0,0],streak=0,last;
+function ask(){
+ let t;do t=rnd(0,4);while(t===last);last=t;
+ const a=pick([-3,-2,2,3,4,5]),b=pick([-5,-3,-1,1,2,4,6]),x=rnd(-5,6),f=`f(x) = ${expr(a,b)}`;let q,g='';
+ if(t===0){q=`Se ${f}, qual é a imagem de ${n(x)}?`;sol=a*x+b;exp=`f(${n(x)}) = ${n(a)} × (${n(x)}) + (${n(b)}) = ${n(sol)}`}
+ else if(t===1){const y=a*x+b;q=`Se ${f}, qual é o objeto cuja imagem é ${n(y)}?`;sol=x;exp=`Resolve ${expr(a,b)} = ${n(y)}. Obténs x = ${n(x)}.`}
+ else if(t===2){const m=pick([-2,-1,1,2]),c=rnd(-2,2),v=rnd(-3,3);sol=m*v+c;q=`Observa o gráfico da função g. Quanto é g(${n(v)})?`;g=plane([],[m,c]);exp=`No ponto da reta com x = ${n(v)}, a ordenada é ${n(sol)}.`}
+ else if(t===3){const k=rnd(2,6);q=`Uma função de proporcionalidade direta tem f(2) = ${2*k}. Qual é a constante de proporcionalidade?`;sol=k;exp=`k = ${2*k} ÷ 2 = ${k}, logo f(x) = ${k}x.`}
+ else{const c=rnd(2,4);q=`Uma função tem domínio {−${c}, 0, ${c}} e f(x) = x². Quantos elementos tem o contradomínio?`;sol=2;exp=`As imagens são ${c*c}, 0 e ${c*c}. O contradomínio é {0, ${c*c}}: 2 elementos.`}
+ $('q').textContent=q;$('qg').innerHTML=g;$('ans').value='';$('fb3').textContent='';solved=false;
+}
+$('chk').onclick=()=>{
+ if(solved)return;const v=num($('ans').value);
+ if(Number.isNaN(v)){$('fb3').className='fb no';$('fb3').textContent='Escreve um número.';return}
+ solved=true;const ok=v===sol;s3[0]+=ok;s3[1]++;streak=ok?streak+1:0;
+ $('fb3').className='fb '+(ok?'ok':'no');$('fb3').textContent=(ok?'Certo! ':'A resposta é '+n(sol)+'. ')+exp;
+ $('s3').textContent=`Acertaste ${s3[0]} de ${s3[1]}. Respostas certas seguidas: ${streak}.`;
+};
+$('nx3').onclick=ask;
+$('ans').onkeydown=e=>{if(e.key==='Enter')$('chk').click()};
+reset(0);sag();ask();show(0);
+</script>
+</body>
+</html>
